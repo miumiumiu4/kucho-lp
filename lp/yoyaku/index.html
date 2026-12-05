@@ -183,7 +183,10 @@
   const REF = (() => { const k = "kh_lp_ref"; let r = ""; try { const x = (q.get("ref") || "").trim().slice(0, 30);
     if (x) { r = x; localStorage.setItem(k, JSON.stringify({ code: r, at: Date.now() })); }
     else { const o = JSON.parse(localStorage.getItem(k) || "null"); if (o && Date.now() - o.at < 90 * 864e5) r = o.code; } } catch (e) {} return r; })();
-  const SRC = { gclid: (q.get("gclid") || "").slice(0, 120), utm: ["utm_source", "utm_medium", "utm_campaign", "utm_term"].map(n => q.get(n) || "").filter(Boolean).join("/").slice(0, 160) };
+  const SRC = { gclid: (q.get("gclid") || "").slice(0, 120), utm: ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"].map(n => q.get(n) || "").filter(Boolean).join("/").slice(0, 160) };
+  // 来る前にいたサイト（集客ページを通って来たときは、集客ページが覚えた分）。AI検索から来た人を自動で見分けるため
+  const RF = (() => { let r = ""; try { r = document.referrer ? new URL(document.referrer).hostname : ""; if (r === location.hostname) r = sessionStorage.getItem("kh_rf") || ""; else if (r) sessionStorage.setItem("kh_rf", r); } catch (e) {} return r.slice(0, 60); })();
+  const AI_RF = /chatgpt|openai|perplexity|gemini|bard|copilot|bing\.com\/chat|claude\.ai|felo|genspark/i;
 
   // ===== 小道具 =====
   const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -367,7 +370,7 @@
       '<div class="fq">駐車場<span class="req">必須</span>' + chips("parking", ["敷地内に駐車できる", "近くのコインパーキングを使う", "わからない・相談したい"]) + "</div>" +
       '<div class="fq">ペット<span class="req">必須</span>' + chips("pet", ["いない", "いる"]) + '<input name="petN" hidden placeholder="例）犬1匹・猫2匹"></div>' +
       '<div class="fq">お支払い方法<span class="req">必須</span>' + chips("pay", ["現金", "PayPay"]) + "</div>" +
-      '<div class="fq">当店を知ったきっかけ' + chips("how", ["ネット検索", "Googleマップ", "SNS", "ご紹介", "チラシ", "その他"]) + '<input name="howOther" hidden placeholder="きっかけを教えてください"></div>' +
+      '<div class="fq">当店を知ったきっかけ' + chips("how", ["ネット検索（Google・Yahoo!）", "ネットの広告", "AI検索（ChatGPT・Geminiなど）", "Googleマップ", "Instagram・SNS", "YouTube", "ユアマイスターなど予約サイト", "ご紹介（家族・知人）", "前にも頼んだ", "チラシ・ポスティング", "車・看板を見て", "その他"]) + '<input name="howOther" hidden placeholder="きっかけを教えてください"></div>' +
       '<div class="fq">当店のご利用' + chips("times", ["初めて", "2回目以上"]) + "</div>" +
       '<label>紹介コード<span class="opt">お持ちの方</span><input name="code" autocomplete="off" placeholder="例）R1116-12">' + (REF ? '<span class="refok">ご紹介リンクからのお申し込みです。紹介コードは入っています</span>' : "") + "</label>" +
       '<label>汚れが気になるところ・ご質問<span class="opt">なくてOK</span><textarea name="note" rows="3" placeholder="例）においが気になる／在宅は午後から"></textarea></label>' +
@@ -379,8 +382,9 @@
     log.appendChild(f); lift(f);   // 長いフォームは真ん中に寄せると台数の所を通り過ぎるので、見出しの所で止める
     estEl = f.querySelector(".est"); renderEst(); updBar();
     const E = f.elements;
-    if (REF) { E.code.value = REF; f.querySelector('input[name="how"][value="ご紹介"]').checked = true; }
-    else if (SRC.gclid) f.querySelector('input[name="how"][value="ネット検索"]').checked = true;
+    if (REF) { E.code.value = REF; f.querySelector('input[name="how"][value="ご紹介（家族・知人）"]').checked = true; }
+    else { const pre = SRC.gclid ? "ネットの広告" : AI_RF.test(RF) ? "AI検索（ChatGPT・Geminiなど）" : /google\.|yahoo\./.test(RF) ? "ネット検索（Google・Yahoo!）" : /instagram|facebook|twitter|x\.com|t\.co|tiktok|line\./.test(RF) ? "Instagram・SNS" : /youtube/.test(RF) ? "YouTube" : "";
+      const el = pre && f.querySelector('input[name="how"][value="' + pre + '"]'); if (el) el.checked = true; }
     f.querySelector(".addday").onclick = function(){ const h = f.querySelector(".dt[hidden]"); if (h) h.hidden = false; if (!f.querySelector(".dt[hidden]")) this.remove(); };
     f.addEventListener("change", e => {
       const n = e.target.name;
@@ -556,6 +560,7 @@
     if (code && code !== REF) L.push("紹介コード（入力）：" + code);
     if (SRC.gclid) L.push("広告：Google（gclid あり）");
     if (SRC.utm) L.push("utm：" + SRC.utm);
+    if (RF) L.push("来る前のサイト：" + RF + (AI_RF.test(RF) ? "（AI検索）" : ""));
     if (zipOut) L.push("※郵便番号 " + zipOut + " は対応エリアの外の可能性（お電話で確認）");
     if (g("note")) L.push("――お客様より――\n" + g("note"));
     const note = L.join("\n");
