@@ -376,7 +376,7 @@
       '<label class="chk"><input type="checkbox" name="agree" value="1"><span><a href="' + PRIVACY_URL + '" target="_blank" rel="noopener">プライバシーポリシー</a>に同意する<span class="req">必須</span></span></label>' +
       '<p class="err" role="alert"></p><button type="submit" class="go">この内容で予約する</button>' +
       '<p class="fine">送り主は空調のホットラインです。いただいた内容は、ご予約のご連絡と、お便りを希望された方へのお届けにだけ使います。</p>';
-    log.appendChild(f); show(f);
+    log.appendChild(f); lift(f);   // 長いフォームは真ん中に寄せると台数の所を通り過ぎるので、見出しの所で止める
     estEl = f.querySelector(".est"); renderEst(); updBar();
     const E = f.elements;
     if (REF) { E.code.value = REF; f.querySelector('input[name="how"][value="ご紹介"]').checked = true; }
