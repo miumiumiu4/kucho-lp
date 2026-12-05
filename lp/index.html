@@ -479,6 +479,10 @@
   (function(){ var l=document.getElementById("rvList"), b=document.getElementById("rvMore"); if(!l||!b) return; l.classList.add("closed"); b.onclick=function(){ l.classList.remove("closed"); b.remove(); }; })();
   var ICON = "img/nekobe/nekobe-face.webp";
 
+  // ===== A/Bテスト：/lp/b/ から来たら B（「今すぐ申し込む」で会話型の予約フォーム /lp/yoyaku/ へ）=====
+  var AB = (function(){ var q = new URLSearchParams(location.search).get("ab"); if (q === "b" || q === "a") { try { sessionStorage.setItem("kh_ab", q); } catch (e) {} return q; }
+    try { return sessionStorage.getItem("kh_ab") || "a"; } catch (e) { return "a"; } })();
+  if (AB === "b") { var tk = document.getElementById("talk"); if (tk) tk.hidden = true; }
   var log = document.getElementById("log");
   var A = fresh();
   function fresh(){ return { kind: "", units: 0, osouji: 0, osoujiUnknown: false, hi: 0, hiUnknown: false, bunkai: "", bk: 0, area: "", biz: { c4: 0, tsuri: 0, other: 0, food: false } }; }
@@ -859,6 +863,7 @@
   }
   function lpNote(nl, free){
     var b = A.biz, c = calc(), L = [];
+    L.push("【画面】A（集客ページの会話）");
     L.push("【お便り】" + (nl ? "受け取る（予約時にチェック）" : "受け取らない"));
     L.push("【チラシのページから】" + (summary() || "台数未選択") + "／概算 " + (c.total ? yen(c.total) + "円" + (rough() || b.c4 || b.tsuri ? "〜" : "") : "現地でお見積り"));
     if (A.units > 10) L.push("壁掛けは合計" + A.units + "台（フォームの上限10台を超えています）");
@@ -974,6 +979,7 @@
 
   // 「今すぐ申し込む」はどれも会話へ
   document.querySelectorAll("[data-web]").forEach(function(a){
+    if (AB === "b") { var qs = new URLSearchParams(location.search); qs.delete("ab"); a.href = "yoyaku/" + (qs.toString() ? "?" + qs : ""); return; }
     a.href = "#talk";
     a.addEventListener("click", function(e){
       e.preventDefault();
@@ -1055,7 +1061,7 @@
     run();
     document.getElementById("talk").scrollIntoView({ behavior: "smooth", block: "start" });
   };
-  run();
+  if (AB !== "b") run();
 
   // ===== よくある質問も会話で（話題 → 質問 → 答え） =====
   (function(){
