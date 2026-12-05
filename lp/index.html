@@ -465,6 +465,9 @@
   // ===== A/Bテスト：/lp/b/ から来たら B（「今すぐ申し込む」で会話型の予約フォーム /lp/yoyaku/ へ）=====
   var AB = (function(){ var q = new URLSearchParams(location.search).get("ab"); if (q === "b" || q === "a") { try { sessionStorage.setItem("kh_ab", q); } catch (e) {} return q; }
     try { return sessionStorage.getItem("kh_ab") || "a"; } catch (e) { return "a"; } })();
+  // おうち ちょい得便り：チェックした人だけ MailerLite のリスト「空調のホットライン おうちちょい得便り」へ（公開フォームの受け口。鍵は使わない）
+  var NL_URL = "https://assets.mailerlite.com/jsonp/2713813/forms/206016683898308135/subscribe";
+  function nlJoin(email, name){ try { var fd = new FormData(); fd.append("fields[email]", email); fd.append("fields[name]", name || ""); fd.append("ml-submit", "1"); fd.append("anticsrf", "true"); fetch(NL_URL, { method: "POST", body: fd, keepalive: true }).catch(function(){}); } catch (e) {} }
   // 来る前にいたサイトを覚える（予約フォームBと、備考の分析用）
   try { var RFH = document.referrer ? new URL(document.referrer).hostname : ""; if (RFH && RFH !== location.hostname) sessionStorage.setItem("kh_rf", RFH.slice(0, 60)); } catch (e) {}
   if (AB === "b") { var tk = document.getElementById("talk"); if (tk) tk.hidden = true; }
@@ -907,6 +910,7 @@
         note: note, ref: REF, counts: counts(), clientTotal: c.total - c.biz };
       try { res = await (await fetch(GAS_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) })).json(); } catch (e) { res = null; }
       if (res && res.ok) {
+        if (nl) nlJoin(g("email"), g("name"));
         f.querySelectorAll("input,select,textarea,button").forEach(function(x){ x.disabled = true; });
         go.textContent = "送信しました";
         me("この内容で予約します");
