@@ -370,7 +370,7 @@
       '<div class="fq">駐車場<span class="req">必須</span>' + chips("parking", ["敷地内に駐車できる", "近くのコインパーキングを使う", "わからない・相談したい"]) + "</div>" +
       '<div class="fq">ペット<span class="req">必須</span>' + chips("pet", ["いない", "いる"]) + '<input name="petN" hidden placeholder="例）犬1匹・猫2匹"></div>' +
       '<div class="fq">お支払い方法<span class="req">必須</span>' + chips("pay", ["現金", "PayPay"]) + "</div>" +
-      '<div class="fq">当店を知ったきっかけ' + chips("how", ["ネット検索（Google・Yahoo!）", "ネットの広告", "AI検索（ChatGPT・Geminiなど）", "Googleマップ", "Instagram・SNS", "YouTube", "ユアマイスターなど予約サイト", "ご紹介（家族・知人）", "前にも頼んだ", "チラシ・ポスティング", "車・看板を見て", "その他"]) + '<input name="howOther" hidden placeholder="きっかけを教えてください"></div>' +
+      '<div class="fq">当店を知ったきっかけ' + chips("how", ["ネット検索（Google・Yahoo!）", "ネットの広告", "AI検索（ChatGPT・Geminiなど）", "Googleマップ", "Instagram・SNS", "YouTube", "予約サイト（ポータル）", "ご紹介（家族・知人）", "前にも頼んだ", "チラシ・ポスティング", "車・看板を見て", "その他"]) + '<input name="howOther" hidden placeholder="きっかけを教えてください"></div>' +
       '<div class="fq">当店のご利用' + chips("times", ["初めて", "2回目以上"]) + "</div>" +
       '<label>紹介コード<span class="opt">お持ちの方</span><input name="code" autocomplete="off" placeholder="例）R1116-12">' + (REF ? '<span class="refok">ご紹介リンクからのお申し込みです。紹介コードは入っています</span>' : "") + "</label>" +
       '<label>汚れが気になるところ・ご質問<span class="opt">なくてOK</span><textarea name="note" rows="3" placeholder="例）においが気になる／在宅は午後から"></textarea></label>' +
