@@ -482,6 +482,8 @@
   // ===== A/Bテスト：/lp/b/ から来たら B（「今すぐ申し込む」で会話型の予約フォーム /lp/yoyaku/ へ）=====
   var AB = (function(){ var q = new URLSearchParams(location.search).get("ab"); if (q === "b" || q === "a") { try { sessionStorage.setItem("kh_ab", q); } catch (e) {} return q; }
     try { return sessionStorage.getItem("kh_ab") || "a"; } catch (e) { return "a"; } })();
+  // 来る前にいたサイトを覚える（予約フォームBと、備考の分析用）
+  try { var RFH = document.referrer ? new URL(document.referrer).hostname : ""; if (RFH && RFH !== location.hostname) sessionStorage.setItem("kh_rf", RFH.slice(0, 60)); } catch (e) {}
   if (AB === "b") { var tk = document.getElementById("talk"); if (tk) tk.hidden = true; }
   var log = document.getElementById("log");
   var A = fresh();
@@ -864,6 +866,7 @@
   function lpNote(nl, free){
     var b = A.biz, c = calc(), L = [];
     L.push("【画面】A（集客ページの会話）");
+    try { var rfA = sessionStorage.getItem("kh_rf"); if (rfA) L.push("来る前のサイト：" + rfA + (/chatgpt|openai|perplexity|gemini|bard|copilot|claude\.ai|felo|genspark/i.test(rfA) ? "（AI検索）" : "")); } catch (e) {}
     L.push("【お便り】" + (nl ? "受け取る（予約時にチェック）" : "受け取らない"));
     L.push("【チラシのページから】" + (summary() || "台数未選択") + "／概算 " + (c.total ? yen(c.total) + "円" + (rough() || b.c4 || b.tsuri ? "〜" : "") : "現地でお見積り"));
     if (A.units > 10) L.push("壁掛けは合計" + A.units + "台（フォームの上限10台を超えています）");
