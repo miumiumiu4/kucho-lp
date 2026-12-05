@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>かんたんWeb予約｜空調のホットライン</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="ボタンを押すだけで料金がその場で分かる、空調のホットライン（福岡市・近郊のエアコンクリーニング）のWeb予約です。">
+<link rel="icon" href="../../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  /* 集客ページ（/lp/）と同じ色：緑×オレンジ×黄 */
+  :root{--n:#467C27;--n-d:#19541B;--n-l:#F2F8EE;--o:#e46f00;--o-l:#f5a12a;--y:#FFE14D;--red:#D93025;--ink:#242927;--muted:#6B7470;--line:#E3EAE0;--bg:#eef4ea}
+  *{box-sizing:border-box;min-width:0}
+  html{scroll-padding-top:70px;scroll-padding-bottom:90px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans JP",system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;overflow-x:clip;padding-bottom:84px}
+  button{font:inherit;cursor:pointer}
+  img{max-width:100%;display:block}
+  .hd{position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px}
+  .logo{color:var(--n-d);font-weight:900;font-size:17px;white-space:nowrap;text-decoration:none}
+  .hd a.tel{flex:none;font-weight:900;font-size:14px;color:#fff;background:var(--n);border-radius:999px;padding:6px 12px;text-decoration:none;line-height:1.25;text-align:center}
+  .hd a.tel small{display:block;font-size:11px;font-weight:700}
+  .hero{background:linear-gradient(160deg,#5c9a35 0%,var(--n-d) 100%);color:#fff;padding:18px 16px 26px;text-align:center}
+  .hero .neko{width:92px;height:92px;margin:0 auto 6px;border-radius:50%;border:3px solid var(--y);overflow:hidden;background:#fff}
+  .hero .neko img{width:100%;height:100%;object-fit:cover}
+  .hero b{display:block;font-size:clamp(26px,7vw,36px);font-weight:900;line-height:1.2}
+  .hero span{display:inline-block;background:var(--y);color:var(--n-d);font-weight:900;border-radius:999px;padding:3px 14px;margin:10px 0 0;font-size:15px}
+  .hero p{margin:10px 0 0;font-size:15px;opacity:.92}
+  .wrap{max-width:640px;margin:0 auto;padding:16px 12px}
+  #log{display:flex;flex-direction:column;gap:10px}
+  .msg{display:flex;gap:8px;align-items:flex-start;animation:pop .25s ease-out}
+  .ava{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.18);overflow:hidden;background:#fff}
+  .ava img{width:100%;height:100%;object-fit:cover}
+  .bub{background:#fff;border:2px solid var(--line);border-radius:4px 16px 16px 16px;padding:10px 13px;max-width:calc(100% - 50px)}
+  .bub p{margin:0 0 .45em}.bub p:last-child{margin:0}
+  .bub strong{color:var(--red)}
+  .bub .s{font-size:15px;color:var(--muted)}
+  .msg.me{justify-content:flex-end}
+  .msg.me .bub{background:var(--n);border-color:var(--n);color:#fff;border-radius:16px 4px 16px 16px;font-weight:700}
+  .typing i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#a9c39a;animation:blink 1s infinite}
+  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes blink{50%{opacity:.25}}
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}}
+  @media (prefers-reduced-motion:reduce){.msg,.opts,form.ask{animation:none}}
+  .opts{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 4px 50px;animation:pop .25s ease-out}
+  .opts button{position:relative;font-weight:900;font-size:17px;background:#fff;color:var(--n-d);border:2px solid var(--n);border-radius:12px;padding:10px 12px;min-height:50px;line-height:1.3;flex:1 1 calc(50% - 8px)}
+  .opts button small{display:block;font-size:13px;font-weight:700;opacity:.8}
+  .opts button.wide{flex-basis:100%}
+  .opts button.main{background:linear-gradient(var(--o-l),var(--o));border-color:var(--o);color:#fff}
+  /* 料金表 */
+  .mt{font-weight:900;font-size:18px;margin:0 0 4px!important}
+  .menu{display:flex;flex-direction:column;margin:0 0 6px}
+  .mi{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .mi b{display:block;font-size:16px}.mi small{display:block;font-size:13px;color:var(--muted)}
+  .mi .yen{display:block;font-weight:900;color:var(--red);font-size:18px}.mi .yen small{display:inline;color:var(--muted)}
+  .mi button{flex:none;background:linear-gradient(var(--o-l),var(--o));color:#fff;border:0;border-radius:999px;padding:10px 14px;font-weight:900;font-size:14px}
+  .mi button:disabled{opacity:.4}
+  /* 概算の枠 */
+  .est{background:#fffbe3;border:2px dashed #e0b400;border-radius:12px;padding:10px 12px;font-size:16px}
+  .eg{font-size:13px;font-weight:900;color:#fff;background:var(--n);display:inline-block;border-radius:6px;padding:1px 8px;margin:10px 0 2px}
+  .est .eg:first-child{margin-top:0}
+  .erow{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed #ead58c}
+  .erow.sub{padding-left:12px}
+  .el{flex:1}
+  .el b{display:block;font-size:15px;line-height:1.35}
+  .el small{color:var(--muted);font-size:13px;white-space:nowrap}
+  .es{display:flex;align-items:center;gap:4px;flex:none}
+  .es button{width:40px;height:40px;border-radius:50%;border:2px solid var(--n);background:#fff;color:var(--n-d);font-size:22px;font-weight:900;padding:0;line-height:1}
+  .es button:disabled{border-color:#d7dde4;color:#c3cad3}
+  .es output{min-width:1.8em;text-align:center;font-weight:900;font-size:20px}
+  .efood{display:flex!important;gap:8px;align-items:center;font-size:15px!important;margin:8px 0 0!important}
+  .efood input{width:22px!important;height:22px;flex:none;margin:0!important}
+  .eoff{color:var(--red);font-weight:900;font-size:15px;margin-top:8px}
+  .sumt{font-weight:900;margin-top:10px;font-size:15px}
+  .sum{font-size:clamp(30px,9vw,40px);font-weight:900;color:var(--red);line-height:1.1;margin-top:4px;white-space:nowrap}
+  .sum small{font-size:15px;color:var(--ink)}
+  .est ul{margin:8px 0 0;padding-left:1.2em;font-size:14px}
+  /* 申込みの枠 */
+  .ft{font-size:22px;margin:0 0 4px;color:var(--n-d)}
+  .fh{font-size:17px;margin:16px 0 8px;padding:6px 10px;background:var(--n);color:#fff;border-radius:8px}
+  form.ask{background:#fff;border:2px solid var(--n);border-radius:12px;padding:14px;animation:pop .25s ease-out}
+  form.ask label,form.ask .fq{display:block;font-weight:700;font-size:15px;margin:0 0 14px;border-radius:10px}
+  form.ask input,form.ask select,form.ask textarea{display:block;width:100%;font:inherit;font-size:17px;padding:10px;border:1px solid #c9d4c2;border-radius:8px;margin-top:3px;background:#fff}
+  form.ask input:focus,form.ask select:focus,form.ask textarea:focus{outline:3px solid #ffc37a;border-color:var(--o)}
+  form.ask small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+  form.ask .req,form.ask .opt{font-size:12px;font-weight:700;border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:1px}
+  form.ask .req{background:var(--red);color:#fff}
+  form.ask .opt{background:#e9edf2;color:var(--muted)}
+  form.ask .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+  form.ask .chips label{margin:0;font-weight:700}
+  form.ask .chips input{position:absolute;opacity:0;width:1px;height:1px}
+  form.ask .chips span{display:inline-block;border:2px solid #c9d4c2;border-radius:999px;padding:7px 12px;font-size:15px;background:#fff;cursor:pointer}
+  form.ask .chips input:checked+span{border-color:var(--n);background:var(--n);color:#fff}
+  form.ask .chips input:focus-visible+span{outline:3px solid #ffc37a}
+  form.ask .chk{display:flex;gap:8px;align-items:flex-start;font-weight:700}
+  form.ask .chk input{width:22px;height:22px;flex:none;margin:2px 0 0}
+  form.ask .refok{background:#e9f7ec;color:#1b6b31;border-radius:6px;padding:4px 8px;margin-top:4px;font-size:13px;font-weight:700}
+  form.ask .zipw{background:#fff3e0;border-left:4px solid var(--o);border-radius:6px;padding:6px 8px;margin-top:6px;color:#7a3b00!important;font-weight:700}
+  /* 空き枠 */
+  form.ask .slots{margin-top:6px}
+  form.ask .ld{color:var(--muted);font-weight:500;margin:4px 0}
+  form.ask .shead,form.ask .srow{display:grid;grid-template-columns:5.2em 1fr 1fr 1fr;gap:5px;align-items:center}
+  form.ask .shead{font-size:12px;font-weight:700;color:var(--muted);text-align:center;margin:0 0 4px}
+  form.ask .srow{margin:0 0 5px}
+  form.ask .srow b{font-size:15px;white-space:nowrap}
+  form.ask .srow b.sat{color:#1d5fb8}
+  form.ask .srow b.sun{color:var(--red)}
+  form.ask .srow button{font-size:14px;font-weight:700;line-height:1.15;padding:8px 2px;border-radius:8px;border:2px solid var(--n);background:#fff;color:var(--n-d);min-height:44px}
+  form.ask .srow button:disabled{border-color:#e2e6df;color:#b9c0b5;background:#f6f7f5;cursor:default}
+  form.ask .srow button.on{background:var(--n);color:#fff}
+  form.ask .spick{background:var(--n-l);border-radius:10px;padding:8px 10px;margin:8px 0 0;font-size:15px;font-weight:700}
+  form.ask .spick:empty{display:none}
+  form.ask .more{width:100%;background:#fff;border:2px solid var(--n);color:var(--n-d);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;margin-top:8px}
+  form.ask .dt{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--n-l);border-radius:10px;padding:8px;margin-top:6px}
+  form.ask .dt b{grid-column:1/-1;font-size:14px}
+  form.ask .dt input,form.ask .dt select{margin:0;font-size:16px;padding:9px 6px}
+  form.ask .go{width:100%;font-weight:900;font-size:20px;border:0;border-radius:999px;padding:14px;color:#fff;background:linear-gradient(var(--o-l),var(--o));box-shadow:0 3px 0 #b55800}
+  form.ask .go:disabled{opacity:.6}
+  form.ask .err{color:var(--red);font-weight:700;font-size:15px;margin:0 0 8px;min-height:1em}
+  form.ask .err a{color:inherit;font-weight:900}
+  form.ask .fine{font-size:13px;color:var(--muted);margin:10px 0 0}
+  form.ask .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  form.ask [hidden]{display:none!important}
+  details.ng{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin-top:6px;font-size:14px}
+  details.ng summary{font-weight:700;cursor:pointer}
+  /* 足りない所を知らせる点滅（集客ページと同じ） */
+  .flash{animation:flash .8s ease-in-out 5}
+  @keyframes flash{0%,100%{box-shadow:0 0 0 0 rgba(232,69,44,0);background-color:transparent}50%{box-shadow:0 0 0 5px rgba(232,69,44,.85);background-color:rgba(255,214,150,.55)}}
+  @media (prefers-reduced-motion:reduce){.flash{animation:none;outline:3px solid var(--red)}}
+  .rno{font-size:20px}
+  .rno b{color:var(--red);letter-spacing:.04em}
+  .done a{display:block;text-align:center;font-weight:900;border-radius:999px;padding:10px;margin-top:8px;text-decoration:none;background:#fff;border:2px solid var(--n);color:var(--n-d)}
+  .faqs{display:flex;gap:6px;margin:2px 0 4px 50px}
+  .faqs input{flex:1;font:inherit;font-size:16px;padding:10px;border:2px solid var(--n);border-radius:10px}
+  .faqs button{flex:none;background:var(--n);color:#fff;border:0;border-radius:10px;padding:0 14px;font-weight:900}
+  /* 下の帯：いまの合計 */
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--n-d);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .25s}
+  .bar.on{transform:none}
+  .bar .t{font-size:13px;line-height:1.2}
+  .bar .t b{display:block;font-size:26px;color:var(--y);white-space:nowrap}
+  .bar button{flex:none;background:linear-gradient(var(--o-l),var(--o));color:#fff;border:0;border-radius:999px;font-weight:900;font-size:15px;padding:10px 16px}
+  footer{text-align:center;font-size:12px;color:var(--muted);padding:20px 12px}
+  footer a{color:inherit}
+  @media(max-width:420px){.opts,.faqs{margin-left:0}.bub{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="hd"><a class="logo" href="../">空調のホットライン</a><a class="tel" href="tel:09041434127">☎ 090-4143-4127<small>9:00〜18:00 土日祝OK</small></a></header>
+<section class="hero">
+  <div class="neko"><img src="../img/nekobe/nekobe-face.webp" alt=""></div>
+  <b>かんたんWeb予約</b>
+  <span>ボタンを押すだけ・料金がその場で分かる</span>
+  <p>福岡市・近郊　出張費0円／作業の前にお見積り、そこから増えません</p>
+</section>
+<main class="wrap"><div id="log" aria-live="polite"></div></main>
+<div class="bar" id="bar"><div class="t">いまの概算（税込）<b id="barSum">0円</b></div><button type="button" id="barGo">予約の入力へ</button></div>
+<footer><a href="https://kucho-hotline.jp/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>　© 空調のホットライン</footer>
+
+<script>
+{
+  // ===== 設定 =====
+  // 集客ページ（/lp/、A）と同じ受け口・同じ空き枠の窓口。予約は同じ予約シートに1行たまり、備考の「【画面】B」で見分ける
+  const GAS_URL = "https://script.google.com/macros/s/AKfycbzYjC6d5XruZT-Vt46055OvX9xrZisM6V30DVX4SIrzNMZTvW-ngvnRAZ96Hz9lAdk/exec";
+  const SLOT_URL = "https://script.google.com/macros/s/AKfycbw5iC1Io4L7IThdrnhjlWldHKdukjQVwsEAzo1wu8rXTn795tq7lqAzFbZQI0LlUH6Z/exec";
+  const PRIVACY_URL = "https://kucho-hotline.jp/privacy/";
+  const PHONE = "090-4143-4127", TEL = "09041434127";
+  const ICON = "../img/nekobe/nekobe-face.webp";
+  // 料金（税込・集客ページと同じ）。multi＝壁掛け2台目から1台ごとの値引き、hi＝手間のかかるシリーズの上乗せ、food＝飲食店の業務用1台ごと
+  const PRICE = { normal: 6700, osouji: 12700, bunkai: 8000, multi: 300, hi: 5000, c4: 17000, tsuri: 19000, food: 3000 };
+  const SLOT3 = ["9時〜12時", "12時〜15時", "15時〜18時"];
+  const TIMES = SLOT3.concat(["どの時間でも可"]);
+  const CLOSED = ["12-31", "01-01", "01-02", "01-03"], SLOT_DAYS = 28;   // 年末年始と、何日先まで空き枠を出すか
+
+  // ===== 状態 =====
+  const S = { units: 0, osouji: 0, osoujiUnknown: false, hi: 0, bk: 0, c4: 0, tsuri: 0, other: 0, food: false, bizOpen: false };
+  const log = document.getElementById("log");
+  let started = false, estEl = null, sending = false, done = false, slotMode = false, zipOut = "";
+
+  // ===== どこから来たか（紹介コード・広告）=====
+  const q = new URLSearchParams(location.search);
+  const REF = (() => { const k = "kh_lp_ref"; let r = ""; try { const x = (q.get("ref") || "").trim().slice(0, 30);
+    if (x) { r = x; localStorage.setItem(k, JSON.stringify({ code: r, at: Date.now() })); }
+    else { const o = JSON.parse(localStorage.getItem(k) || "null"); if (o && Date.now() - o.at < 90 * 864e5) r = o.code; } } catch (e) {} return r; })();
+  const SRC = { gclid: (q.get("gclid") || "").slice(0, 120), utm: ["utm_source", "utm_medium", "utm_campaign", "utm_term"].map(n => q.get(n) || "").filter(Boolean).join("/").slice(0, 160) };
+
+  // ===== 小道具 =====
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const yen = n => n.toLocaleString("ja-JP");
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const show = el => { const r = el.getBoundingClientRect(); if (r.bottom > innerHeight - 90 || r.top < 60) el.scrollIntoView({ behavior: "smooth", block: "center" }); };
+  const lift = el => window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 80, behavior: "smooth" });
+  const mark = el => { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 4200); };
+  const bizN = () => S.c4 + S.tsuri + S.other;
+  const anyN = () => S.units + bizN();
+  const jday = n => new Date(Date.now() + 9 * 3600e3 + n * 864e5).toISOString().slice(0, 10);   // 日本時間の日付
+  const DMIN = jday(2), DMAX = jday(90);
+  const dstr = d => { const p = d.split("-"); return (+p[1]) + "/" + (+p[2]); };
+  const WD = ["日", "月", "火", "水", "木", "金", "土"];
+  const wday = d => { const p = d.split("-"); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay(); };
+  const RID = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : "r" + Date.now().toString(36) + Math.random().toString(36).slice(2);
+
+  async function say(html){
+    const m = document.createElement("div");
+    m.className = "msg";
+    m.innerHTML = '<div class="ava" aria-hidden="true"><img src="' + ICON + '" alt=""></div><div class="bub"><span class="typing"><i></i><i></i><i></i></span></div>';
+    log.appendChild(m);
+    if (started) show(m);
+    await wait(started ? 450 : 0);
+    m.querySelector(".bub").innerHTML = html;
+    return m;
+  }
+  function me(t){
+    const m = document.createElement("div");
+    m.className = "msg me";
+    m.innerHTML = '<div class="bub"></div>';
+    m.querySelector(".bub").textContent = t;
+    log.appendChild(m);
+  }
+  function ask(list){
+    return new Promise(res => {
+      const box = document.createElement("div");
+      box.className = "opts";
+      list.forEach(o => {
+        const b = document.createElement("button");
+        b.type = "button"; if (o.cls) b.className = o.cls;
+        b.innerHTML = o.label + (o.sub ? "<small>" + o.sub + "</small>" : "");
+        b.onclick = () => { started = true; box.remove(); me(o.say || o.label.replace(/<[^>]+>/g, "")); res(o.v); };
+        box.appendChild(b);
+      });
+      log.appendChild(box); if (started) show(box);
+    });
+  }
+
+  // ===== 計算（集客ページと同じ）=====
+  function calc(){
+    let base = 0, add = 0, off = 0;
+    if (S.units) {
+      base = (S.units - S.osouji) * PRICE.normal + S.osouji * PRICE.osouji + S.hi * PRICE.hi;
+      add = S.bk * PRICE.bunkai;
+      off = (S.units - 1) * PRICE.multi;
+    }
+    const biz = S.c4 * PRICE.c4 + S.tsuri * PRICE.tsuri + (S.food ? (S.c4 + S.tsuri) * PRICE.food : 0);
+    return { base, add, off, biz, total: base + add - off + biz };
+  }
+  const rough = () => S.osoujiUnknown || S.other > 0 || S.c4 > 0 || S.tsuri > 0;
+  function summary(){
+    const s = [];
+    if (S.units) s.push("壁掛け" + S.units + "台" + (S.osouji ? "（お掃除機能付き" + S.osouji + (S.hi ? "・うち高機能" + S.hi : "") + "）" : "") + (S.bk ? "＋完全分解" + S.bk : ""));
+    if (S.c4) s.push("天井埋め込み" + S.c4 + "台");
+    if (S.tsuri) s.push("天吊り" + S.tsuri + "台");
+    if (S.other) s.push("床置き・その他" + S.other + "台");
+    return s.join("・");
+  }
+
+  // ===== 下の帯 =====
+  const bar = document.getElementById("bar"), barSum = document.getElementById("barSum");
+  function updBar(){
+    const c = calc();
+    bar.classList.toggle("on", anyN() > 0 && !done);
+    barSum.textContent = c.total ? yen(c.total) + "円" + (rough() ? "〜" : "") : "お見積り";
+  }
+  document.getElementById("barGo").onclick = () => { const f = log.querySelector("form.ask"); if (f) toMissing(f); else if (log.lastElementChild) log.lastElementChild.scrollIntoView({ behavior: "smooth", block: "center" }); };
+
+  // ===== 会話 =====
+  async function run(){
+    await say("<p>ご覧いただきありがとうございます！空調のホットラインの案内係、<b>ねこべえ</b>です🐾</p><p>エアコンクリーニングの<b>ご予約</b>でよろしいですか？</p>");
+    const yes = await ask([{ v: true, label: "はい", cls: "main" }, { v: false, label: "まず料金を見たい" }]);
+    if (yes) {
+      await say("<p>ありがとうございます！お手数をおかけしますが、<b>ご予約フォーム</b>へのご入力をお願いできますでしょうか？</p><p class=\"s\">台数を選ぶと、その場で概算が出ます。</p>");
+      await ask([{ v: 1, label: "ご予約フォームへ進む", cls: "main wide" }]);
+      if (!anyN()) S.units = 1;
+      return book();
+    }
+    await say("<p>ごゆっくりご覧ください。「これを予約」を押すと、そのままご予約フォームに進めます。</p>");
+    const MENU = [
+      ["units", "壁掛けエアコン", "通常タイプ", yen(PRICE.normal) + "円"],
+      ["osouji", "壁掛けエアコン", "お掃除機能付き", yen(PRICE.osouji) + "円"],
+      ["c4", "業務用エアコン", "天井埋め込み（4方向）", yen(PRICE.c4) + "円〜"],
+      ["tsuri", "業務用エアコン", "天吊り", yen(PRICE.tsuri) + "円〜"]
+    ];
+    const m = await say('<p class="mt">料金（税込・1台）</p><div class="menu">' + MENU.map((x, i) => '<div class="mi"><div><b>' + x[1] + "</b><small>" + x[2] + '</small><span class="yen">' + x[3] + '</span></div><button type="button" data-i="' + i + '">これを予約</button></div>').join("") +
+      '</div><p class="s">壁掛けは2台目から1台300円引き。完全分解洗浄は1台＋8,000円。床置き・ビルトインはお見積り。対応エリア（福岡市と近郊）は出張費0円です。</p>');
+    m.querySelectorAll(".menu button").forEach(btn => { btn.onclick = () => {
+      if (estEl) return;
+      const x = MENU[+btn.dataset.i];
+      if (x[0] === "units") S.units = 1;
+      if (x[0] === "osouji") { S.units = 1; S.osouji = 1; }
+      if (x[0] === "c4") { S.c4 = 1; S.bizOpen = true; }
+      if (x[0] === "tsuri") { S.tsuri = 1; S.bizOpen = true; }
+      started = true;
+      m.querySelectorAll(".menu button").forEach(z => { z.disabled = true; });
+      me(x[1] + "（" + x[2] + "）を予約"); book();
+    }; });
+  }
+
+  // ===== 概算の枠：その場で＋−して直せる =====
+  function rows(){
+    const R = [];
+    R.push({ g: "壁掛けエアコン", label: S.osoujiUnknown ? "通常タイプ（お掃除機能付きか確認中）" : "通常タイプ", unit: "1台 6,700円", get: () => S.units - S.osouji, max: 30,
+      set: v => { S.units = S.osouji + v; S.bk = Math.min(S.bk, S.units); } });
+    R.push({ g: "壁掛けエアコン", label: "お掃除機能付き", unit: "1台 12,700円", get: () => S.osouji, max: 30,
+      set: v => { S.units += v - S.osouji; S.osouji = v; S.osoujiUnknown = false; S.hi = Math.min(S.hi, v); S.bk = Math.min(S.bk, S.units); } });
+    if (S.osouji) R.push({ g: "壁掛けエアコン", sub: 1, label: "うちエオリアX・白くまくんX・ノクリアX・霧ヶ峰FZ", unit: "＋5,000円", get: () => S.hi, max: S.osouji, set: v => { S.hi = v; } });
+    if (S.units) R.push({ g: "壁掛けエアコン", sub: 1, label: "完全分解洗浄にする台数", unit: "＋8,000円", get: () => S.bk, max: S.units, set: v => { S.bk = v; } });
+    if (S.bizOpen || bizN()) {
+      R.push({ g: "業務用エアコン", label: "天井埋め込み（4方向）", unit: "1台 17,000円〜", get: () => S.c4, max: 30, set: v => { S.c4 = v; } });
+      R.push({ g: "業務用エアコン", label: "天吊り", unit: "1台 19,000円〜", get: () => S.tsuri, max: 30, set: v => { S.tsuri = v; } });
+      R.push({ g: "業務用エアコン", label: "床置き・ビルトイン", unit: "お見積り", get: () => S.other, max: 30, set: v => { S.other = v; } });
+    }
+    return R;
+  }
+  function renderEst(){
+    if (!estEl) return;
+    const c = calc(), R = rows();
+    let h = "", g = "";
+    R.forEach((r, i) => {
+      if (r.g !== g) { g = r.g; h += '<span class="eg">' + g + "</span>"; }
+      const v = r.get();
+      h += '<div class="erow' + (r.sub ? " sub" : "") + '"><div class="el"><b>' + r.label + "</b><small>" + r.unit + "</small></div>" +
+        '<div class="es"><button type="button" data-i="' + i + '" data-d="-1"' + (v <= 0 ? " disabled" : "") + ' aria-label="' + r.label + 'をへらす">−</button><output>' + v + '</output><button type="button" data-i="' + i + '" data-d="1"' + (v >= r.max ? " disabled" : "") + ' aria-label="' + r.label + 'をふやす">＋</button></div></div>';
+    });
+    if (!S.bizOpen && !bizN()) h += '<button type="button" class="more ebiz">＋ お店・事務所の業務用エアコンも追加</button>';
+    if (S.c4 || S.tsuri) h += '<label class="efood"><input type="checkbox"' + (S.food ? " checked" : "") + '> 飲食店です（業務用1台につき＋3,000円）</label>';
+    if (c.off) h += '<div class="eoff">台数割 −' + yen(c.off) + "円（壁掛け2台目から1台300円引き）</div>";
+    h += '<div class="sumt">概算金額</div>' + (c.total ? '<div class="sum">' + yen(c.total) + "<small>円（税込）" + (rough() ? "〜" : "") + "</small></div>"
+      : '<div class="sum" style="font-size:22px">' + (anyN() ? "現地でお見積り" : "＋を押して台数を選んでください") + "</div>");
+    const note = [];
+    if (S.osoujiUnknown) note.push("お掃除機能付きだった場合は、1台につき＋6,000円になります（作業前に確認してお伝えします）");
+    if (S.hi) note.push("霧ヶ峰 FZ とシャープのエアレストは、完全分解洗浄のみのお取り扱いです");
+    if (bizN()) note.push("業務用は機種や設置状況でお見積りします。お写真を送っていただければ、おおよその金額をお伝えできます");
+    note.push("作業の前に現物を確認してお見積りをご説明します。そこから金額は増えません");
+    note.push("お支払いは作業のあとに、現金かPayPayで");
+    h += "<ul>" + note.map(t => "<li>" + t + "</li>").join("") + "</ul>";
+    estEl.innerHTML = h;
+    estEl.querySelectorAll(".es button").forEach(b => {
+      b.onclick = () => { const r = R[+b.dataset.i]; r.set(Math.max(0, Math.min(r.max, r.get() + (+b.dataset.d)))); renderEst(); updBar(); };
+    });
+    const eb = estEl.querySelector(".ebiz"); if (eb) eb.onclick = () => { S.bizOpen = true; renderEst(); };
+    const ef = estEl.querySelector(".efood input"); if (ef) ef.onchange = () => { S.food = ef.checked; renderEst(); updBar(); };
+  }
+
+  // ===== 申込み =====
+  const chips = (n, list) => '<div class="chips" role="radiogroup">' + list.map(v => '<label><input type="radio" name="' + n + '" value="' + v + '"><span>' + v + "</span></label>").join("") + "</div>";
+  const tsel = n => '<select name="' + n + '" aria-label="時間"><option value="">時間を選ぶ</option>' + TIMES.map(t => "<option>" + t + "</option>").join("") + "</select>";
+  const dt = i => '<div class="dt"' + (i > 1 ? " hidden" : "") + "><b>第" + i + "希望</b>" + '<input type="date" name="date' + i + '" min="' + DMIN + '" max="' + DMAX + '" aria-label="第' + i + '希望日">' + tsel("time" + i) + "</div>";
+
+  async function book(){
+    loadSlots();
+    const f = document.createElement("form");
+    f.className = "ask"; f.noValidate = true; f.method = "post"; f.action = "#"; f.setAttribute("autocomplete", "on"); f.id = "yoyaku";
+    f.innerHTML =
+      '<h2 class="ft">ご予約フォーム</h2><p class="s" style="font-size:14px;color:var(--muted)">送信のあと、こちらから<b>お電話かメール</b>で日程を確定します。お支払いは作業のあとです。</p>' +
+      '<h3 class="fh">1. 台数を選ぶ</h3><div class="est"></div>' +
+      '<h3 class="fh">2. ご予約情報を入力する</h3>' +
+      '<label>お名前<span class="req">必須</span><input name="name" id="kh-name" type="text" autocomplete="name" placeholder="例）山田 花子"></label>' +
+      '<label>フリガナ<span class="req">必須</span><input name="kana" id="kh-kana" type="text" placeholder="例）ヤマダ ハナコ"></label>' +
+      '<label>電話番号<span class="req">必須</span><input name="tel" id="kh-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="例）090-1234-5678"></label>' +
+      '<label>メールアドレス<span class="req">必須</span><input name="email" id="kh-email" type="email" inputmode="email" autocomplete="email" placeholder="例）hanako@example.com"><small>予約の控えをお送りします</small></label>' +
+      '<label>郵便番号<span class="opt">住所が自動で入ります</span><input name="zip" id="kh-zip" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="例）812-0011"><small class="zipw" role="status" hidden></small></label>' +
+      '<label>ご住所<span class="req">必須</span><input name="address" id="kh-address" type="text" autocomplete="street-address" placeholder="例）福岡市博多区〇〇1-2-3 〇〇マンション101"></label>' +
+      '<div class="fq">お住まいのタイプ<span class="req">必須</span>' + chips("housing", ["戸建て", "マンション・アパート", "店舗・事務所など"]) + "</div>" +
+      '<div class="fq slotq">ご希望の日と時間<span class="req">必須</span><small>空いている枠だけ押せます。第3希望まで選べます（1つでもOK）</small><div class="slots"><p class="ld">空き状況を読み込んでいます…</p></div><div class="spick"></div></div>' +
+      '<div class="fq dayq" hidden>ご希望の日<span class="req">必須</span><small>' + dstr(DMIN) + "〜" + dstr(DMAX) + " から選べます</small>" + dt(1) + dt(2) + dt(3) + '<button type="button" class="more addday">＋ 別の候補日も入れる</button></div>' +
+      '<label>メーカー名・型番<span class="opt">分かれば</span><input name="model" placeholder="例）ダイキン AN22XXX"></label>' +
+      '<div class="fq">駐車場<span class="req">必須</span>' + chips("parking", ["敷地内に駐車できる", "近くのコインパーキングを使う", "わからない・相談したい"]) + "</div>" +
+      '<div class="fq">ペット<span class="req">必須</span>' + chips("pet", ["いない", "いる"]) + '<input name="petN" hidden placeholder="例）犬1匹・猫2匹"></div>' +
+      '<div class="fq">お支払い方法<span class="req">必須</span>' + chips("pay", ["現金", "PayPay"]) + "</div>" +
+      '<div class="fq">当店を知ったきっかけ' + chips("how", ["ネット検索", "Googleマップ", "SNS", "ご紹介", "チラシ", "その他"]) + '<input name="howOther" hidden placeholder="きっかけを教えてください"></div>' +
+      '<div class="fq">当店のご利用' + chips("times", ["初めて", "2回目以上"]) + "</div>" +
+      '<label>紹介コード<span class="opt">お持ちの方</span><input name="code" autocomplete="off" placeholder="例）R1116-12">' + (REF ? '<span class="refok">ご紹介リンクからのお申し込みです。紹介コードは入っています</span>' : "") + "</label>" +
+      '<label>汚れが気になるところ・ご質問<span class="opt">なくてOK</span><textarea name="note" rows="3" placeholder="例）においが気になる／在宅は午後から"></textarea></label>' +
+      '<input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">' +
+      '<label class="chk"><input type="checkbox" name="nl" value="1"><span>🐾 ねこべえの「おうち ちょい得便り」も受け取る<small>お片づけ・お掃除の<b>小ワザだけ</b>を、ときどきお届けします。売り込みのメールは送りません。いつでも止められます。</small></span></label>' +
+      '<label class="chk"><input type="checkbox" name="agree" value="1"><span><a href="' + PRIVACY_URL + '" target="_blank" rel="noopener">プライバシーポリシー</a>に同意する<span class="req">必須</span></span></label>' +
+      '<p class="err" role="alert"></p><button type="submit" class="go">この内容で予約する</button>' +
+      '<p class="fine">送り主は空調のホットラインです。いただいた内容は、ご予約のご連絡と、お便りを希望された方へのお届けにだけ使います。</p>';
+    log.appendChild(f); show(f);
+    estEl = f.querySelector(".est"); renderEst(); updBar();
+    const E = f.elements;
+    if (REF) { E.code.value = REF; f.querySelector('input[name="how"][value="ご紹介"]').checked = true; }
+    else if (SRC.gclid) f.querySelector('input[name="how"][value="ネット検索"]').checked = true;
+    f.querySelector(".addday").onclick = function(){ const h = f.querySelector(".dt[hidden]"); if (h) h.hidden = false; if (!f.querySelector(".dt[hidden]")) this.remove(); };
+    f.addEventListener("change", e => {
+      const n = e.target.name;
+      if (n === "pet") E.petN.hidden = e.target.value !== "いる";
+      if (n === "how") E.howOther.hidden = e.target.value !== "その他";
+    });
+    zipUI(f);
+    slotUI(f);
+    f.addEventListener("submit", e => { e.preventDefault(); send(f); });
+  }
+
+  // ===== 空き枠：秋元さんの予定表から（集客ページと同じ窓口）=====
+  let slotP = null;
+  function loadSlots(fresh){
+    if (slotP && !fresh) return slotP;
+    const ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(() => { if (ctl) ctl.abort(); }, fresh ? 15000 : 12000);
+    const p = fetch(SLOT_URL + (fresh ? "?fresh=1&t=" + Date.now() : ""), ctl ? { signal: ctl.signal } : {})
+      .then(r => r.json()).then(j => { clearTimeout(tm); return j && j.ok ? j : null; }).catch(() => { clearTimeout(tm); return null; });
+    if (!fresh) slotP = p;
+    return p;
+  }
+  function freeList(j){
+    if (!j) return null;
+    const L = bizN() ? (j.business || j.free) : (j.wall || j.free);
+    if (!Array.isArray(L)) return null;
+    const m = {}, last = jday(SLOT_DAYS);
+    L.forEach(d => { if (d && d.date >= DMIN && d.date <= DMAX && d.date <= last && CLOSED.indexOf(String(d.date).slice(5)) < 0 && Array.isArray(d.slots)) { const s = d.slots.filter(x => SLOT3.indexOf(x) >= 0); if (s.length) m[d.date] = s; } });
+    return m;
+  }
+  async function slotUI(f){
+    const box = f.querySelector(".slots"), pick = f.querySelector(".spick"), E = f.elements;
+    let picks = [], shown = 10;
+    let m = freeList(await loadSlots());
+    for (let tr = 0; tr < 2 && !m; tr++) { await wait(2500); m = freeList(await loadSlots(true)); }
+    let days = m ? Object.keys(m).sort() : [];
+    if (!days.length) { slotMode = false; f.querySelector(".slotq").remove(); f.querySelector(".dayq").hidden = false; return; }
+    slotMode = true;
+    function write(){
+      for (let i = 1; i <= 3; i++) { const x = picks[i - 1]; E["date" + i].value = x ? x.d : ""; E["time" + i].value = x ? x.t : ""; }
+      pick.innerHTML = picks.map((x, i) => "第" + (i + 1) + "希望　" + dstr(x.d) + "（" + WD[wday(x.d)] + "）" + x.t).join("<br>");
+    }
+    function draw(){
+      if (!days.length) { box.innerHTML = '<p class="ld">いま選べる空き枠がありません。お手数ですが、お電話（' + PHONE + "）でご相談ください。</p>"; return; }
+      let h = '<div class="shead"><span></span><span>9〜12時</span><span>12〜15時</span><span>15〜18時</span></div>';
+      days.slice(0, shown).forEach(d => {
+        const w = wday(d);
+        h += '<div class="srow"><b' + (w === 6 ? ' class="sat"' : w === 0 ? ' class="sun"' : "") + ">" + dstr(d) + "（" + WD[w] + "）</b>";
+        SLOT3.forEach(t => {
+          const ok = m[d].indexOf(t) >= 0, k = picks.findIndex(x => x.d === d && x.t === t);
+          h += '<button type="button" data-d="' + d + '" data-t="' + t + '"' + (ok ? "" : " disabled") + (k >= 0 ? ' class="on"' : "") + ">" + (k >= 0 ? "第" + (k + 1) + "希望" : ok ? "空き" : "−") + "</button>";
+        });
+        h += "</div>";
+      });
+      if (days.length > shown) h += '<button type="button" class="more smore">もっと先の日を見る</button>';
+      box.innerHTML = h;
+      box.querySelectorAll(".srow button").forEach(b => { b.onclick = () => {
+        const d = b.dataset.d, t = b.dataset.t, k = picks.findIndex(x => x.d === d && x.t === t);
+        if (k >= 0) picks.splice(k, 1);
+        else if (picks.length < 3) picks.push({ d, t });
+        else { pick.innerHTML = "第3希望まで選べます。変えるときは、選んだ枠をもう一度押して外してください。"; return; }
+        write(); draw();
+      }; });
+      const mo = box.querySelector(".smore"); if (mo) mo.onclick = () => { shown += 10; draw(); };
+    }
+    draw();
+    f._slots = { recheck: async () => {
+      // 送る直前にもう一度、空きを確かめる（ほかの人が先に入れた枠を外す）
+      const m2 = freeList(await loadSlots(true));
+      if (!m2) return 0;
+      const gone = picks.filter(x => !(m2[x.d] && m2[x.d].indexOf(x.t) >= 0));
+      if (!gone.length) return 0;
+      picks = picks.filter(x => gone.indexOf(x) < 0);
+      m = m2; days = Object.keys(m).sort(); write(); draw();
+      return gone.length;
+    } };
+  }
+
+  // ===== 郵便番号：福岡県（頭が80〜83）以外ならお知らせ、住所の頭を自動で入れる =====
+  function zipUI(f){
+    const z = f.elements.zip, ad = f.elements.address, w = f.querySelector(".zipw"); let last = "", auto = "";
+    const z7 = v => String(v || "").replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 65248)).replace(/[^0-9]/g, "");
+    function check(){
+      const d = z7(z.value);
+      if (d.length !== 7) { w.hidden = true; zipOut = ""; return; }
+      if (d === last) return;
+      last = d;
+      const pre = +d.slice(0, 2);
+      zipOut = (pre >= 80 && pre <= 83) ? "" : d.slice(0, 3) + "-" + d.slice(3);
+      w.hidden = !zipOut;
+      if (zipOut) w.textContent = "対応エリア（福岡市と近郊）の外のようです。このまま送っていただければ、伺えるかどうかをお電話で確かめます。";
+      const free = () => { const a = ad.value.trim(); return !a || a === auto; };
+      if (!free()) return;
+      const cb = "khz" + Date.now(), sc = document.createElement("script");
+      window[cb] = r => { try { const x = r && r.results && r.results[0]; if (x && free()) { auto = x.address1 + x.address2 + x.address3; ad.value = auto; } } catch (e) {} delete window[cb]; sc.remove(); };
+      sc.src = "https://zipcloud.ibsnet.co.jp/api/search?zipcode=" + d + "&callback=" + cb;
+      sc.onerror = () => { delete window[cb]; sc.remove(); };
+      document.head.appendChild(sc);
+    }
+    z.addEventListener("input", check); z.addEventListener("change", check); z.addEventListener("blur", check);
+  }
+
+  function val(f, n){
+    const r = f.querySelector('input[name="' + n + '"]:checked');
+    if (r) return r.value;
+    const e = f.elements[n];
+    return e && e.type !== "radio" && e.type !== "checkbox" && !(e instanceof RadioNodeList) ? String(e.value || "").trim() : "";
+  }
+  // 足りない欄の一覧（送るときの確かめと同じ順）
+  function checks(f){
+    const E = f.elements, g = n => val(f, n), inR = d => d >= DMIN && d <= DMAX;
+    const zip = g("zip").replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 65248)).replace(/[－ー‐−]/g, "-");
+    const fq = n => f.querySelector('[name="' + n + '"]').closest(".fq");
+    const dayBox = () => slotMode ? f.querySelector(".slotq") : f.querySelector(".dayq");
+    return [
+      [!anyN(), "台数が選ばれていません。「1. 台数を選ぶ」で＋を押してください。", estEl],
+      [!g("name"), "お名前を入れてください。", E.name.closest("label")],
+      [!g("kana"), "フリガナを入れてください。", E.kana.closest("label")],
+      [g("tel").replace(/[^0-9０-９]/g, "").length < 10, "電話番号をご確認ください。", E.tel.closest("label")],
+      [!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g("email")), "メールアドレスをご確認ください（予約の控えをお送りします）。", E.email.closest("label")],
+      [!!zip && !/^\d{3}-?\d{4}$/.test(zip), "郵便番号は7桁の数字でお願いします。", E.zip.closest("label")],
+      [!g("address"), "ご住所を入れてください。", E.address.closest("label")],
+      [!g("housing"), "お住まいのタイプを選んでください。", fq("housing")],
+      [!g("date1"), slotMode ? "ご希望の日と時間を、空き枠から選んでください。" : "第1希望の日を選んでください。", dayBox()],
+      [!!g("date1") && !inR(g("date1")), "ご希望の日は " + dstr(DMIN) + " 以降でお選びください。", dayBox()],
+      [!g("time1"), "第1希望の時間を選んでください。", dayBox()],
+      [[2, 3].some(i => g("date" + i) && !inR(g("date" + i))), "候補日は選べる範囲の日付でお願いします。", dayBox()],
+      [!g("parking"), "駐車場について選んでください。", fq("parking")],
+      [!g("pet"), "ペットについて選んでください。", fq("pet")],
+      [!g("pay"), "お支払い方法を選んでください。", fq("pay")],
+      [!E.agree.checked, "プライバシーポリシーへの同意にチェックを入れてください。", E.agree.closest("label")]
+    ].filter(c => c[0]);
+  }
+  function toMissing(f){
+    const bad = checks(f)[0], el = bad ? bad[2] : f.querySelector(".go");
+    lift(el); mark(el);
+  }
+
+  async function send(f){
+    if (sending || done) return;
+    const E = f.elements, g = n => val(f, n), err = f.querySelector(".err");
+    const bad = checks(f)[0];
+    err.textContent = bad ? bad[1] : "";
+    if (bad) {
+      const a = document.createElement("a"); a.href = "#"; a.textContent = "▲ その場所へ"; a.onclick = e => { e.preventDefault(); toMissing(f); };
+      err.append(" ", a); setTimeout(() => toMissing(f), 400);
+      return;
+    }
+    const go = f.querySelector(".go");
+    if (slotMode && f._slots) {
+      sending = true; go.disabled = true; go.textContent = "空きを確かめています…（10秒ほど）";
+      const gone = await f._slots.recheck();
+      sending = false; go.disabled = false; go.textContent = "この内容で予約する";
+      if (gone) { err.textContent = "選んだ枠のうち" + gone + "つが、ちょうど埋まってしまいました。ほかの空き枠を選んでください。"; const sq = f.querySelector(".slotq"); lift(sq); mark(sq); return; }
+      if (!g("date1")) { err.textContent = "ご希望の日と時間を選んでください。"; return; }
+    }
+    const zip = g("zip").replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 65248)).replace(/[－ー‐−]/g, "-");
+    const c = calc(), nl = !!E.nl.checked;
+    const code = g("code").replace(/[^\w\-]/g, "").slice(0, 30);
+    // 予約シートの列は集客ページ（A）と同じ。Bだけの項目は備考に入れる
+    const L = [];
+    L.push("【画面】B（会話型の予約フォーム）");
+    L.push("【お便り】" + (nl ? "受け取る（予約時にチェック）" : "受け取らない"));
+    L.push("【台数】" + (summary() || "台数未選択") + "／概算 " + (c.total ? yen(c.total) + "円" + (rough() ? "〜" : "") : "現地でお見積り"));
+    if (S.units > 10) L.push("壁掛けは合計" + S.units + "台（フォームの上限10台を超えています）");
+    if (S.osoujiUnknown) L.push("お掃除機能付きか分からない");
+    if (bizN()) L.push("業務用：天井埋め込み" + S.c4 + "台・天吊り" + S.tsuri + "台・床置きなど" + S.other + "台" + (S.food ? "（飲食店）" : ""));
+    L.push("フリガナ：" + g("kana"));
+    if (g("model")) L.push("型番：" + g("model"));
+    L.push("ペット：" + g("pet") + (g("pet") === "いる" && g("petN") ? "（" + g("petN") + "）" : ""));
+    L.push("お支払い：" + g("pay"));
+    if (g("how")) L.push("きっかけ：" + g("how") + (g("how") === "その他" && g("howOther") ? "（" + g("howOther") + "）" : ""));
+    if (g("times")) L.push("ご利用：" + g("times"));
+    if (code && code !== REF) L.push("紹介コード（入力）：" + code);
+    if (SRC.gclid) L.push("広告：Google（gclid あり）");
+    if (SRC.utm) L.push("utm：" + SRC.utm);
+    if (zipOut) L.push("※郵便番号 " + zipOut + " は対応エリアの外の可能性（お電話で確認）");
+    if (g("note")) L.push("――お客様より――\n" + g("note"));
+    const note = L.join("\n");
+    const counts = { units: Math.min(S.units, 10), auto: Math.min(S.osouji, Math.min(S.units, 10)), kanzen: Math.min(S.bk, Math.min(S.units, 10)), highEnd: Math.min(S.hi, S.osouji), set3: 0, coat: 0, outdoor: 0, drain: 0, drainCap: 0, putty: 0, puttyBoth: 0, high1: 0, high2: 0 };
+    const data = { requestId: RID, website: g("website"), name: g("name"), tel: g("tel"), email: g("email"), zip, address: g("address"), housing: g("housing"), parking: g("parking"),
+      date1: g("date1"), time1: g("time1"), date2: g("date2"), time2: g("time2"), date3: g("date3"), time3: g("time3"),
+      note, ref: REF || code, counts, clientTotal: c.total - c.biz };
+    sending = true; go.disabled = true; go.textContent = "送信しています…";
+    let res = null;
+    try { res = await (await fetch(GAS_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) })).json(); } catch (e) { res = null; }
+    sending = false;
+    if (res && res.ok) {
+      done = true;
+      f.querySelectorAll("input,select,textarea,button").forEach(x => { x.disabled = true; });
+      go.textContent = "送信しました";
+      me("この内容で予約します");
+      const m = await say("<p><b>" + esc(data.name) + "さま、ご予約ありがとうございます！</b></p>" +
+        (res.receiptNo ? '<p class="rno">受付番号：<b>' + esc(res.receiptNo) + "</b></p>" : "") +
+        "<p>料金の目安：<b>" + (c.total ? yen(c.total) + "円（税込）" + (rough() ? "〜" : "") : "現地でお見積り") + "</b></p>" +
+        "<p>内容を確認して、こちらから<b>お電話かメール</b>で日程を確定します。" + (nl ? "お便りもお楽しみに🐾" : "") + "</p>" +
+        '<div class="done"><a href="tel:' + TEL + '">☎ 急ぎのときはお電話で（' + PHONE + "）</a></div>");
+      show(m); updBar();
+      afterFaq();
+      return;
+    }
+    go.disabled = false; go.textContent = "この内容で予約する";
+    if (res && res.error) { err.textContent = "⚠ " + res.error; return; }
+    // 送れなかったとき：ショートメッセージで送れるようにする
+    const body = "【エアコンクリーニング予約希望】\nお名前：" + data.name + "（" + g("kana") + "）\n電話：" + data.tel + "\nメール：" + data.email +
+      "\n住所：" + (zip ? "〒" + zip + " " : "") + data.address + "\n希望日：" + [1, 2, 3].map(i => g("date" + i) ? g("date" + i) + " " + g("time" + i) : "").filter(Boolean).join("／") + "\n" + note;
+    const sms = "sms:" + TEL + (/iPhone|iPad|Mac/.test(navigator.userAgent) ? "&" : "?") + "body=" + encodeURIComponent(body);
+    err.innerHTML = '通信がうまくいきませんでした。もう一度押すか、<a href="' + sms + '">ショートメッセージで送る</a>／<a href="tel:' + TEL + '">お電話（' + PHONE + "）</a>でお願いします。";
+  }
+
+  // ===== 予約のあと：よくある質問（集客ページの質問をそのまま使う。ボタンで選ぶ＋ことばで探す）=====
+  async function faqList(){
+    try {
+      const html = await (await fetch("../", { cache: "no-cache" })).text();
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      return [...doc.querySelectorAll("#faqsrc details.qa")].map(d => ({ c: d.dataset.cat || "その他", q: d.dataset.short || d.querySelector("summary").textContent, k: d.querySelector("summary").textContent, a: d.querySelector("div").innerHTML }));
+    } catch (e) { return []; }
+  }
+  async function afterFaq(){
+    const FAQ = await faqList();
+    if (!FAQ.length) return;
+    const CATS = [...new Set(FAQ.map(x => x.c))];
+    await wait(700);
+    await say("<p>当日までに気になることはありますか？よく聞かれる質問から選べます🐾</p>");
+    while (true) {
+      const box = document.createElement("form");
+      box.className = "faqs";
+      box.innerHTML = '<input name="q" placeholder="ことばで探す（例：駐車場）" aria-label="質問をことばで探す"><button>探す</button>';
+      const typed = new Promise(res => { box.onsubmit = e => { e.preventDefault(); const t = box.q.value.trim(); if (t) res({ t }); }; });
+      const picked = ask(CATS.map(c => ({ v: { c }, label: c })).concat([{ v: { end: 1 }, label: "大丈夫です", cls: "wide" }]));
+      log.appendChild(box);
+      const r = await Promise.race([typed, picked]);
+      box.remove();
+      let list;
+      if (r.end) { await say("<p>では、当日お会いできるのを楽しみにしています！ほかに聞きたいことができたら、お気軽にお電話ください🐾</p>"); return; }
+      if (r.t) {
+        const opts = log.querySelector(".opts:last-of-type"); if (opts) opts.remove();
+        me(r.t);
+        const w = r.t.replace(/[？?！!。、\s]/g, "");
+        const sc = x => { const h = x.q + "・" + x.k; let n = 0; for (let i = 0; i + 1 < w.length; i++) if (h.includes(w.slice(i, i + 2))) n++; return n; };
+        list = FAQ.map(x => [x, sc(x)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 4).map(x => x[0]);
+        if (!list.length) { await say("<p>ごめんなさい、その質問の答えはご用意していませんでした。お手数ですが、お電話（" + PHONE + "）でお聞きください。</p>"); continue; }
+        await say("<p>この中にありますか？</p>");
+      } else {
+        list = FAQ.filter(x => x.c === r.c);
+        await say("<p>「" + esc(r.c) + "」の質問です。</p>");
+      }
+      const x = await ask(list.map(x => ({ v: x, label: x.q, cls: "wide" })).concat([{ v: null, label: "ほかの質問を見る", cls: "wide" }]));
+      if (!x) continue;
+      await say(x.a);
+      await wait(400);
+      await say("<p>ほかに気になることはありますか？</p>");
+    }
+  }
+
+  run();
+}
+</script>
+</body>
+</html>
