@@ -145,6 +145,14 @@
   footer a{color:inherit}
   @media(max-width:420px){.opts,.faqs{margin-left:0}.bub{font-size:16px}}
 </style>
+<!-- Google広告の計測タグ（2026-12-15 秋元さん指示）。予約の送信が成功したときだけ、下のスクリプトから「予約フォーム送信」を1件送る。お名前・連絡先は送らない -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18584668882"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag("js", new Date());
+  gtag("config", "AW-18584668882");
+</script>
 </head>
 <body>
 <header class="hd"><a class="logo" href="../">空調のホットライン</a><a class="tel" href="tel:09041434127">☎ 090-4143-4127<small>9:00〜18:00 土日祝OK</small></a></header>
@@ -577,6 +585,7 @@
     sending = false;
     if (res && res.ok) {
       done = true;
+      try { if (typeof window.gtag === "function") window.gtag("event", "conversion", { send_to: "AW-18584668882/x8YJCNnL4sUdENKV7p1F", value: c.total, currency: "JPY", transaction_id: RID }); } catch (e) {}  // Google広告へ予約1件を知らせる（概算金額と重複よけ番号だけ）
       if (nl) nlJoin(data.email, data.name);
       f.querySelectorAll("input,select,textarea,button").forEach(x => { x.disabled = true; });
       go.textContent = "送信しました";

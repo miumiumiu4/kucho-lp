@@ -274,6 +274,14 @@
   @media (prefers-reduced-motion:reduce){.msg,.opts,form.ask{animation:none}.typing i{animation:none}}
   @media (prefers-reduced-motion:reduce){.btn.web::after{animation:none;display:none}}
 </style>
+<!-- Google広告の計測タグ（2026-12-15 秋元さん指示）。予約の送信が成功したときだけ、下のスクリプトから「予約フォーム送信」を1件送る。お名前・連絡先は送らない -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18584668882"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag("js", new Date());
+  gtag("config", "AW-18584668882");
+</script>
 </head>
 <body id="top">
 <div class="page">
@@ -910,6 +918,7 @@
         note: note, ref: REF, counts: counts(), clientTotal: c.total - c.biz };
       try { res = await (await fetch(GAS_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) })).json(); } catch (e) { res = null; }
       if (res && res.ok) {
+        try { if (typeof window.gtag === "function") window.gtag("event", "conversion", { send_to: "AW-18584668882/x8YJCNnL4sUdENKV7p1F", value: c.total, currency: "JPY", transaction_id: RID }); } catch (e) {}  // Google広告へ予約1件を知らせる（概算金額と重複よけ番号だけ）
         if (nl) nlJoin(g("email"), g("name"));
         f.querySelectorAll("input,select,textarea,button").forEach(function(x){ x.disabled = true; });
         go.textContent = "送信しました";
