@@ -152,6 +152,9 @@
   function gtag(){ dataLayer.push(arguments); }
   gtag("js", new Date());
   gtag("config", "AW-18584668882");
+  // 電話ボタンのタップを「電話タップ（集客ページ）」として1件送る（2026-12-17 三浦さんの改善案）。番号や個人情報は送らない
+  window.adsTelTap = function(){ try { gtag("event", "conversion", { send_to: "AW-18584668882/3Gi7CJapxs4dENKV7p1F", transport_type: "beacon" }); } catch (e) {} };
+  document.addEventListener("click", function(ev){ var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="tel:"]') : null; if (a) window.adsTelTap(); }, true);
 </script>
 </head>
 <body>

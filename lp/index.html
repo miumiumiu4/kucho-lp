@@ -281,6 +281,9 @@
   function gtag(){ dataLayer.push(arguments); }
   gtag("js", new Date());
   gtag("config", "AW-18584668882");
+  // 電話ボタンのタップを「電話タップ（集客ページ）」として1件送る（2026-12-17 三浦さんの改善案）。番号や個人情報は送らない
+  window.adsTelTap = function(){ try { gtag("event", "conversion", { send_to: "AW-18584668882/3Gi7CJapxs4dENKV7p1F", transport_type: "beacon" }); } catch (e) {} };
+  document.addEventListener("click", function(ev){ var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="tel:"]') : null; if (a) window.adsTelTap(); }, true);
 </script>
 </head>
 <body id="top">
@@ -1107,7 +1110,7 @@
       else if (doneEl) btn(box, "予約内容の送信に戻る<small>ショートメッセージで送るボタンがあります</small>", "main wide", function(){ toDone(); quiet(); });
       else if (form) btn(box, "入力中の予約に戻る<small>" + (missing(form).length ? "入れた内容はそのまま・続きの欄へ" : "入力は全部すんでいます・送信ボタンへ") + "</small>", "main wide", function(){ toForm(); quiet(); });
       else btn(box, "料金を出して予約へ進む<small>ボタンで答えるだけ・30秒</small>", "main wide", function(){ document.querySelector("[data-web]").click(); quiet(); });
-      btn(box, "電話で聞く<small>" + PHONE + "</small>", "wide", function(){ location.href = "tel:" + TEL; quiet(); });
+      btn(box, "電話で聞く<small>" + PHONE + "</small>", "wide", function(){ if (window.adsTelTap) window.adsTelTap(); location.href = "tel:" + TEL; quiet(); });
     }
     function left(c){ return QS.filter(function(x){ return !x.asked && (!c || x.cat === c); }); }
     function cats(){
